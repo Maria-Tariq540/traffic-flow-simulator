@@ -1,0 +1,245 @@
+:root {
+  --primary: #4c6ef5;
+  --bg-dark: #111827;
+  --bg-light: #f9fafb;
+  --text-dark: #f3f4f6;
+  --text-light: #111827;
+  --accent: #ff6b6b;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --border: #e5e7eb;
+}
+
+[data-theme='dark'] {
+  --bg-current: var(--bg-dark);
+  --text-current: var(--text-dark);
+  --card-bg: rgba(31, 41, 55, 0.8);
+  --border: #374151;
+  --canvas-bg: #1f2937;
+  --canvas-road: #374151;
+  --canvas-lane: #ffffff;
+}
+
+[data-theme='light'] {
+  --bg-current: var(--bg-light);
+  --text-current: var(--text-light);
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --border: #e5e7eb;
+  --canvas-bg: #f3f4f6;
+  --canvas-road: #6b7280;
+  --canvas-lane: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-current);
+  color: var(--text-current);
+  height: 100vh;
+  overflow: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-container {
+  display: grid;
+  grid-template-columns: 320px 1fr 350px;
+  grid-template-rows: 60px 1fr;
+  height: 100vh;
+  width: 100vw;
+}
+
+header {
+  grid-column: 1 / -1;
+  padding: 0 1.5rem;
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+}
+
+header h1 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.left-panel {
+  padding: 1.5rem;
+  overflow-y: auto;
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border-right: 1px solid var(--border);
+}
+
+.main-view {
+  position: relative;
+  background: var(--canvas-bg);
+  overflow: hidden;
+}
+
+#simulationCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.right-panel {
+  padding: 1.5rem;
+  overflow-y: auto;
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border-left: 1px solid var(--border);
+}
+
+.section {
+  margin-bottom: 2rem;
+}
+
+.section h2 {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.card {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+[data-theme='dark'] .card {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 0.75rem;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+}
+
+.stat-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.control-group {
+  margin-bottom: 1.5rem;
+}
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+}
+
+.toggle-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-secondary {
+  background: var(--border);
+  color: var(--text-current);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.chart-container {
+  height: 180px;
+  margin-bottom: 1.5rem;
+}
+
+.alert-container {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.alert {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 300px;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

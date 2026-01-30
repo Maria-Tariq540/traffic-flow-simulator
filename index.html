@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Flow Simulator | Smart City Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>
+                <span class="logo-icon">🚦</span>
+                TRAFFIC FLOW SIMULATOR
+            </h1>
+            <div class="header-actions">
+                <button id="themeToggle" class="btn btn-secondary" style="width: auto; padding: 0.5rem 1rem;">
+                    🌗 Theme
+                </button>
+            </div>
+        </header>
+
+        <aside class="left-panel">
+            <div class="section">
+                <h2>Simulation Controls</h2>
+                <div class="control-group">
+                    <button id="playPauseBtn" class="btn btn-primary">
+                        <span class="btn-text">Start Simulation</span>
+                    </button>
+                </div>
+                <div class="control-group">
+                    <button id="resetBtn" class="btn btn-secondary">Reset System</button>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">
+                        Simulation Speed
+                        <span id="speedValue">2x</span>
+                    </label>
+                    <input type="range" id="speedControl" min="0" max="4" value="2">
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">
+                        Traffic Density
+                        <span id="densityValue">Medium</span>
+                    </label>
+                    <input type="range" id="densityControl" min="0" max="2" value="1">
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">
+                        Spawn Rate
+                        <span id="spawnRateValue">30/min</span>
+                    </label>
+                    <input type="range" id="spawnRate" min="10" max="100" value="30">
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>AI & Intelligence</h2>
+                <div class="toggle-group">
+                    <span>Signal Optimization</span>
+                    <input type="checkbox" id="aiOptimization" checked>
+                </div>
+                <div class="toggle-group">
+                    <span>Congestion Detection</span>
+                    <input type="checkbox" id="congestionDetection" checked>
+                </div>
+                <div class="toggle-group">
+                    <span>Predictive Alerts</span>
+                    <input type="checkbox" id="predictiveAlerts" checked>
+                </div>
+                <div class="toggle-group">
+                    <span>Show Heatmap</span>
+                    <input type="checkbox" id="heatmapToggle">
+                </div>
+            </div>
+
+            <div class="section">
+                <button id="downloadReport" class="btn btn-secondary">
+                    📥 Download Report
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-view">
+            <canvas id="simulationCanvas"></canvas>
+            <div id="alertsContainer" class="alert-container"></div>
+        </main>
+
+        <aside class="right-panel">
+            <div class="section">
+                <h2>Real-time Metrics</h2>
+                <div class="card stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Vehicles</div>
+                        <div id="vehicleCount" class="stat-value">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Avg Speed</div>
+                        <div id="avgSpeed" class="stat-value">0 km/h</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Wait Time</div>
+                        <div id="avgWaitTime" class="stat-value">0 s</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Congestion</div>
+                        <div id="congestionLevel" class="stat-value">None</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Traffic Flow Trends</h2>
+                <div class="chart-container">
+                    <canvas id="vehicleChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="speedChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="densityChart"></canvas>
+                </div>
+            </div>
+        </aside>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
